@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, Check, Flame, Map, Clock, Eye, Activity, 
   RotateCcw, Zap, BarChart3, X, Target, Heart, 
   Settings, ChevronRight, Trophy, Calendar, TrendingUp, Timer,
-  Share2, Info, Moon, Sun, Monitor, Dumbbell
+  Share2, Info, Moon, Sun, Monitor
 } from 'lucide-react';
 
 // Types for our local history
@@ -82,58 +82,123 @@ export default function ProfessionalFitness() {
   return (
     <div className={`min-h-screen transition-colors duration-500 font-sans selection:bg-[#3b82f6] ${isDark ? 'bg-[#0a0b0d] text-slate-200' : 'bg-slate-50 text-slate-900'}`}>
       
-      {/* 1. ONBOARDING MODAL */}
+      {/* SETTINGS MODAL */}
       <AnimatePresence>
-        {showIntro && (
+        {showSettings && (
           <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm"
           >
             <motion.div 
-              initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-              className={`p-8 rounded-[1.5rem] max-w-md w-full shadow-2xl border ${isDark ? 'bg-[#16181d] border-white/10' : 'bg-white border-slate-200'}`}
+              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+              className={`p-8 rounded-[1.5rem] max-w-sm w-full shadow-2xl border ${isDark ? 'bg-[#16181d] border-white/10' : 'bg-white border-slate-200'}`}
             >
-              <div className="flex justify-between items-start mb-6">
-                <div>
-                  <h2 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>The Training Loop</h2>
-                  <p className="text-xs text-slate-500 mt-1">Inspired by Norman's Action Cycle</p>
-                </div>
-                <div className="bg-[#3b82f6]/20 p-2 rounded-lg text-[#3b82f6]">
-                  <Zap size={20} />
-                </div>
+              <div className="flex justify-between items-center mb-6">
+                <h2 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Settings</h2>
+                <button onClick={() => setShowSettings(false)} className="p-2 hover:bg-white/5 rounded-full"><X size={20}/></button>
               </div>
 
-              <div className="space-y-4 mb-8">
-                {[
-                  { t: "1. Set Intent", d: "Choose your workout. This bridges the 'Gulf of Execution' by turning your desire into a specific action." },
-                  { t: "2. Guided Effort", d: "Our system monitors your body in real-time, providing immediate feedback so you stay in the zone." },
-                  { t: "3. Evaluate", d: "Review your final metrics to compare your performance against your goal. Closing the loop builds habits." }
-                ].map((step, i) => (
-                  <div key={i} className={`p-4 rounded-xl border ${isDark ? 'bg-white/5 border-white/5' : 'bg-slate-50 border-slate-100'}`}>
-                    <h4 className={`text-xs font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>{step.t}</h4>
-                    <p className="text-[11px] text-slate-400">{step.d}</p>
+              <div className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {isDark ? <Moon size={18} className="text-[#3b82f6]"/> : <Sun size={18} className="text-orange-500"/>}
+                    <span className="text-sm font-bold">Appearance</span>
                   </div>
-                ))}
+                  <button 
+                    onClick={() => setIsDark(!isDark)}
+                    className={`w-12 h-6 rounded-full relative transition-colors ${isDark ? 'bg-[#3b82f6]' : 'bg-slate-300'}`}
+                  >
+                    <motion.div 
+                      animate={{ x: isDark ? 24 : 4 }}
+                      className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-sm"
+                    />
+                  </button>
+                </div>
+                <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Profile: Maubert</p>
               </div>
 
               <button 
-                onClick={() => setShowIntro(false)}
-                className="w-full py-3 bg-[#3b82f6] text-white text-sm font-bold rounded-xl hover:bg-[#2563eb] transition-all"
+                onClick={() => setShowSettings(false)}
+                className="w-full mt-8 py-3 bg-[#3b82f6] text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all"
               >
-                Start Training
+                Done
               </button>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
+      {/* 1. ONBOARDING MODAL */}
+     <AnimatePresence>
+  {showIntro && (
+    <motion.div 
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/80 backdrop-blur-md"
+    >
+      <motion.div 
+        initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+        className={`max-w-md w-full border ${isDark ? 'border-white/10 bg-[#0d0e12]' : 'border-slate-300 bg-white'} rounded-xl shadow-2xl overflow-hidden`}
+      >
+        {/* Header Section */}
+        <div className={`p-6 border-b ${isDark ? 'border-white/5 bg-white/5' : 'border-slate-100 bg-slate-50'}`}>
+          <div className="flex items-center gap-3">
+            <Activity size={20} className="text-[#3b82f6]" />
+            <h2 className={`text-base font-bold uppercase tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              The Training Loop
+            </h2>
+          </div>
+        </div>
+
+        <div className="p-6">
+          {/* Interaction Flow (Norman's Model) */}
+          <div className="space-y-4">
+            {[
+              { 
+                t: "1. Intent (Gulf of Execution)", 
+                d: "Select your workout type to translate your goal into an action.", 
+                i: <Target size={16}/> 
+              },
+              { 
+                t: "2. Feedback (System State)", 
+                d: "Monitor real-time heart rate and calories while the system records effort.", 
+                i: <Zap size={16}/> 
+              },
+              { 
+                t: "3. Analysis (Gulf of Evaluation)", 
+                d: "Review your performance metrics to compare results against your goal.", 
+                i: <BarChart3 size={16}/> 
+              }
+            ].map((step, i) => (
+              <div key={i} className={`flex gap-4 p-4 rounded-lg border ${isDark ? 'bg-white/5 border-white/5' : 'bg-slate-50 border-slate-200'}`}>
+                <div className="text-[#3b82f6] shrink-0">{step.i}</div>
+                <div>
+                  <h4 className={`text-[12px] font-bold uppercase tracking-wide mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>{step.t}</h4>
+                  <p className="text-[11px] text-slate-500 leading-normal">{step.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Action Button */}
+          <button 
+            onClick={() => setShowIntro(false)}
+            className="w-full mt-6 py-4 bg-[#3b82f6] text-white text-[11px] font-bold uppercase tracking-[0.1em] rounded-lg hover:bg-[#2563eb] transition-all flex items-center justify-center gap-2"
+          >
+            Start Training <ChevronRight size={14} />
+          </button>
+
+          
+        </div>
+      </motion.div>
+    </motion.div>
+  )}
+</AnimatePresence>
+
       {/* 2. NAVIGATION */}
       <nav className={`fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center backdrop-blur-md border-b transition-colors ${isDark ? 'bg-[#0a0b0d]/80 border-white/5' : 'bg-white/80 border-slate-200'}`}>
         <div className="flex items-center gap-8">
-          <div className="flex items-center gap-2 group cursor-pointer">
-            <div className="p-1.5 bg-[#3b82f6] rounded-lg rotate-[-10deg] group-hover:rotate-0 transition-transform">
-              <Dumbbell size={18} className="text-white" />
-            </div>
+          <div className="flex items-center gap-2">
+            <div className="w-5 h-5 bg-[#3b82f6] rounded-md rotate-3" />
             <h1 className={`text-sm font-black tracking-widest uppercase ${isDark ? 'text-white' : 'text-slate-900'}`}>EliteFit</h1>
           </div>
           <div className="hidden md:flex gap-6 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
@@ -142,65 +207,12 @@ export default function ProfessionalFitness() {
             <button className="hover:text-blue-500 transition-colors">Community</button>
           </div>
         </div>
-        
-        <div className="flex items-center gap-4 relative">
+        <div className="flex items-center gap-4">
            <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-100 border-slate-200'}`}>
               <Trophy size={14} className="text-yellow-500" />
               <span className="text-[10px] font-bold uppercase">12 Day Streak</span>
            </div>
-           
-           <div className="relative">
-             <button 
-                onClick={() => setShowSettings(!showSettings)}
-                className={`p-1 transition-colors ${showSettings ? 'text-[#3b82f6]' : 'text-slate-500 hover:text-slate-300'}`}
-             >
-                <Settings size={18} className={`${showSettings ? 'rotate-90' : 'rotate-0'} transition-transform duration-300`} />
-             </button>
-
-             {/* SETTINGS DROPDOWN */}
-             <AnimatePresence>
-               {showSettings && (
-                 <>
-                   <div className="fixed inset-0 z-10" onClick={() => setShowSettings(false)} />
-                   <motion.div 
-                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                     className={`absolute right-0 mt-3 w-56 z-20 rounded-2xl shadow-2xl border p-4 ${isDark ? 'bg-[#16181d] border-white/10' : 'bg-white border-slate-200'}`}
-                   >
-                     <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-4">Quick Settings</p>
-                     
-                     <div className="space-y-2">
-                       <button 
-                        onClick={() => setIsDark(!isDark)}
-                        className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-colors ${isDark ? 'hover:bg-white/5' : 'hover:bg-slate-50'}`}
-                       >
-                         <div className="flex items-center gap-3">
-                           {isDark ? <Moon size={16} className="text-[#3b82f6]"/> : <Sun size={16} className="text-orange-500"/>}
-                           <span className="text-xs font-bold">Theme</span>
-                         </div>
-                         <div className={`w-8 h-4 rounded-full relative ${isDark ? 'bg-[#3b82f6]' : 'bg-slate-300'}`}>
-                           <motion.div 
-                              animate={{ x: isDark ? 16 : 2 }}
-                              className="absolute top-0.5 w-3 h-3 bg-white rounded-full"
-                           />
-                         </div>
-                       </button>
-
-                       <button className={`w-full flex items-center gap-3 p-2.5 rounded-xl transition-colors ${isDark ? 'hover:bg-white/5 text-slate-400' : 'hover:bg-slate-50 text-slate-600'}`}>
-                          <Monitor size={16} />
-                          <span className="text-xs font-bold">System Mode</span>
-                       </button>
-                     </div>
-
-                     <div className={`mt-4 pt-4 border-t ${isDark ? 'border-white/5' : 'border-slate-100'}`}>
-                        <p className="text-[10px] text-slate-500 font-bold">Maubert (PRO)</p>
-                     </div>
-                   </motion.div>
-                 </>
-               )}
-             </AnimatePresence>
-           </div>
+           <Settings size={16} className="text-slate-500 cursor-pointer hover:rotate-90 transition-transform" onClick={() => setShowSettings(true)} />
         </div>
       </nav>
 
